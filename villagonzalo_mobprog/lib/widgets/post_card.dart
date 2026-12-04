@@ -4,24 +4,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
-  final String date;
   final int numOfLikes;
-  final bool hasImage;
-  final String? imagePath;
-  final String? avatarPath;
+  final String date;
+  final String imageUrl;
+  final String profileImageUrl;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
-    required this.date,
     this.numOfLikes = 0,
-    this.hasImage = false,
-    this.imagePath,
-    this.avatarPath,
+    required this.date,
+    this.imageUrl = '',
+    this.profileImageUrl = '',
   });
 
   @override
@@ -39,10 +37,12 @@ class NewsFeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: ScreenUtil().setSp(20),
                   backgroundColor: Colors.grey[300],
-                  backgroundImage: avatarPath != null
-                      ? AssetImage(avatarPath!)
+                  backgroundImage: profileImageUrl.isNotEmpty
+                      ? (profileImageUrl.startsWith('http')
+                          ? NetworkImage(profileImageUrl) as ImageProvider
+                          : AssetImage(profileImageUrl))
                       : null,
-                  child: avatarPath == null
+                  child: profileImageUrl.isEmpty
                       ? const Icon(Icons.person, color: Colors.grey)
                       : null,
                 ),
@@ -92,14 +92,18 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             // Post Image
-            if (hasImage)
-              imagePath != null
-                  ? Image.asset(
-                      imagePath!,
+            if (imageUrl.isNotEmpty)
+              imageUrl.startsWith('http')
+                  ? Image.network(
+                      imageUrl,
                       width: double.infinity,
                       fit: BoxFit.cover,
                     )
-                  : const Placeholder()
+                  : Image.asset(
+                      imageUrl,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    )
             else
               SizedBox(height: ScreenUtil().setHeight(1)),
 
@@ -111,7 +115,7 @@ class NewsFeedCard extends StatelessWidget {
                   onPressed: () {
                     print('Liked');
                   },
-                  icon: const Icon(Icons.thumb_up_rounded, color: FB_PRIMARY ),
+                  icon: const Icon(Icons.thumb_up_rounded, color: FB_PRIMARY),
                   label: CustomText(
                     text: numOfLikes.toString(),
                     fontSize: ScreenUtil().setSp(12),
@@ -123,7 +127,8 @@ class NewsFeedCard extends StatelessWidget {
                   onPressed: () {
                     print('Comment pressed');
                   },
-                  icon: const Icon(Icons.chat_bubble_rounded, color: FB_SECONDARY),
+                  icon: const Icon(Icons.chat_bubble_rounded,
+                      color: FB_SECONDARY),
                   label: CustomText(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
@@ -151,7 +156,8 @@ class NewsFeedCard extends StatelessWidget {
                 const Icon(Icons.person),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
-                  padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 8),
+                  padding:
+                      EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 8),
                   alignment: Alignment.centerLeft,
                   height: ScreenUtil().setHeight(25),
                   width: ScreenUtil().setWidth(330),

@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class Notification extends StatelessWidget {
-  final String name;
+class CustomInformation extends StatelessWidget {
+final String name;
   final String post;
   final String description;
+  final String imageUrl;
+  final Icon? icon;
 
-  const Notification({
+  const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.imageUrl = '',
+    this.icon,
   });
 
   @override
