@@ -27,3 +27,7 @@ Overall, this activity helped me understand how to organize Flutter application 
 I had particular issue first when the notificaion test wasn't appearing on the notification screen and to fix it I had to go to screens/home_screen in order to change the code there that was responsible for the Notifications appearing on the screen. 
 
 For adding 10 posts and 20 notifications I just added a ListView function and reuse each block of code and just change the inputs.
+
+## Lab Activity 3A: Discussion
+
+I was having particular difficulty debugging the errors at first at the refractored file names but eventually solved it by also changing the widget class, its constructor and the parameters to the appropriate name such as the PostCard and CustomInformation widgets. 
