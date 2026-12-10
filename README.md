@@ -30,4 +30,4 @@ For adding 10 posts and 20 notifications I just added a ListView function and re
 
 ## Lab Activity 3A: Discussion
 
-I was having particular difficulty debugging the errors at first at the refractored file names but eventually solved it by also changing the widget class, its constructor and the parameters to the appropriate name such as the PostCard and CustomInformation widgets. 
+I was having particular difficulty debugging the errors at first at the refractored file names but eventually solved it by also changing the widget class, its constructor and the parameters to the appropriate name such as the PostCard and CustomInformation widgets. I also had other difficulties especially when testing the postcards on profile tab because sometimes the asset image wont appear but I eventually realized that I was calling NetworkImage instead of AssetImage that is why its not appearing. For the about section I also had particular difficulty on deciding wheter to use imgurl because the image sometimes not fit so I just used Icons for the about section widget.
