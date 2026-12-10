@@ -22,6 +22,25 @@ class PostCard extends StatelessWidget {
     this.profileImageUrl = '',
   });
 
+  Widget _imageFallback({bool isProfile = false}) {
+    if (isProfile) {
+      return CircleAvatar(
+        radius: ScreenUtil().setSp(20),
+        backgroundColor: Colors.grey[300],
+        child: const Icon(Icons.person, color: Colors.grey),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      height: ScreenUtil().setHeight(180),
+      color: Colors.grey[300],
+      child: const Center(
+        child: Icon(Icons.image_not_supported, color: Colors.grey, size: 40),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -39,8 +58,12 @@ class PostCard extends StatelessWidget {
                   backgroundColor: Colors.grey[300],
                   backgroundImage: profileImageUrl.isNotEmpty
                       ? (profileImageUrl.startsWith('http')
-                          ? NetworkImage(profileImageUrl) as ImageProvider
-                          : AssetImage(profileImageUrl))
+                                ? NetworkImage(profileImageUrl)
+                                : AssetImage(profileImageUrl))
+                            as ImageProvider
+                      : null,
+                  onBackgroundImageError: profileImageUrl.isNotEmpty
+                      ? (exception, stackTrace) {}
                       : null,
                   child: profileImageUrl.isEmpty
                       ? const Icon(Icons.person, color: Colors.grey)
@@ -98,11 +121,17 @@ class PostCard extends StatelessWidget {
                       imageUrl,
                       width: double.infinity,
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return _imageFallback();
+                      },
                     )
                   : Image.asset(
                       imageUrl,
                       width: double.infinity,
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return _imageFallback();
+                      },
                     )
             else
               SizedBox(height: ScreenUtil().setHeight(1)),
@@ -127,8 +156,10 @@ class PostCard extends StatelessWidget {
                   onPressed: () {
                     print('Comment pressed');
                   },
-                  icon: const Icon(Icons.chat_bubble_rounded,
-                      color: FB_SECONDARY),
+                  icon: const Icon(
+                    Icons.chat_bubble_rounded,
+                    color: FB_SECONDARY,
+                  ),
                   label: CustomText(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
@@ -156,8 +187,7 @@ class PostCard extends StatelessWidget {
                 const Icon(Icons.person),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
-                  padding:
-                      EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 8),
+                  padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 8),
                   alignment: Alignment.centerLeft,
                   height: ScreenUtil().setHeight(25),
                   width: ScreenUtil().setWidth(330),

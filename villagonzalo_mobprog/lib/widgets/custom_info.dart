@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomInformation extends StatelessWidget {
-final String name;
+  final String name;
   final String post;
   final String description;
   final String imageUrl;
@@ -17,6 +17,37 @@ final String name;
     this.icon,
   });
 
+  Widget _buildImage() {
+    // Display the custom icon if one was provided.
+    if (icon != null) {
+      return CircleAvatar(
+        radius: ScreenUtil().setSp(20),
+        backgroundColor: Colors.grey[300],
+        child: icon,
+      );
+    }
+
+    // Display a profile placeholder if no image was provided.
+    if (imageUrl.isEmpty) {
+      return CircleAvatar(
+        radius: ScreenUtil().setSp(20),
+        backgroundColor: Colors.grey[300],
+        child: const Icon(Icons.person, color: Colors.grey),
+      );
+    }
+
+    final imageProvider = imageUrl.startsWith('http')
+        ? NetworkImage(imageUrl) as ImageProvider
+        : AssetImage(imageUrl);
+
+    return CircleAvatar(
+      radius: ScreenUtil().setSp(20),
+      backgroundColor: Colors.grey[300],
+      backgroundImage: imageProvider,
+      onBackgroundImageError: (exception, stackTrace) {},
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -24,11 +55,7 @@ final String name;
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(30),
-            color: Colors.black,
-          ),
+          _buildImage(),
 
           SizedBox(width: ScreenUtil().setWidth(12)),
 
@@ -43,14 +70,10 @@ final String name;
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-
                 Text(
                   'Posted: $post',
-                  style: TextStyle(
-                    fontSize: ScreenUtil().setSp(11),
-                  ),
+                  style: TextStyle(fontSize: ScreenUtil().setSp(11)),
                 ),
-
                 Text(
                   description,
                   style: TextStyle(
@@ -62,10 +85,7 @@ final String name;
             ),
           ),
 
-          Icon(
-            Icons.more_horiz,
-            size: ScreenUtil().setSp(20),
-          ),
+          Icon(Icons.more_horiz, size: ScreenUtil().setSp(20)),
         ],
       ),
     );

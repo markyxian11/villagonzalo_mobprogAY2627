@@ -22,6 +22,7 @@ class NotificationScreenState extends State<NotificationScreen> {
             name: 'Arbi Fabillane',
             post: 'New Photo',
             description: 'Uploaded a new profile picture.',
+            imageUrl: 'https://picsum.photos/id/237/200/200',
           ),
           const Divider(),
 
@@ -29,13 +30,14 @@ class NotificationScreenState extends State<NotificationScreen> {
             name: 'Denmark Jay Belleza',
             post: 'New Post',
             description: 'Shared a new post on the News Feed.',
+            imageUrl: 'assets/images/shy.jpg',
           ),
           const Divider(),
 
           const notif.CustomInformation(
-            name: 'Arbi Fabillane',
-            post: 'Liked your post',
-            description: 'Liked your recent post.',
+            name: 'Marky Villagonzalo',
+            post: 'New Post',
+            description: 'Shared a new post on the News Feed.',
           ),
           const Divider(),
 
@@ -87,7 +89,7 @@ class NotificationScreenState extends State<NotificationScreen> {
             description: 'Commented on your photo.',
           ),
           const Divider(),
-          
+
           const notif.CustomInformation(
             name: 'Ron Jacob Perez',
             post: 'Shared a Post',

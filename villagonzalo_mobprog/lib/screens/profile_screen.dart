@@ -67,9 +67,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   decoration: BoxDecoration(
                     color: Colors.grey[300],
                     image: const DecorationImage(
-                      image: NetworkImage(
-                        'https://picsum.photos/id/1018/800/400',
-                      ),
+                      image: AssetImage('assets/images/Thirdrema_city.jpg'),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -82,8 +80,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                     children: [
                       const CircleAvatar(
                         radius: 50,
-                        backgroundImage: NetworkImage(
-                          'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                        backgroundImage: AssetImage(
+                          'assets/images/sunraku.jpg',
                         ),
                       ),
                       Positioned(
@@ -113,7 +111,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomText(
-                    text: 'Cyrus Rj Robles',
+                    text: 'Marky Villagonzalo',
                     fontWeight: FontWeight.bold,
                     fontSize: ScreenUtil().setSp(20),
                     color: Colors.black,
@@ -122,7 +120,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   Row(
                     children: [
                       CustomText(
-                        text: '1M',
+                        text: '999',
                         fontSize: ScreenUtil().setSp(15),
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
@@ -142,7 +140,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ),
                       SizedBox(width: ScreenUtil().setWidth(5)),
                       CustomText(
-                        text: '1',
+                        text: '11',
                         fontSize: ScreenUtil().setSp(15),
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
@@ -216,29 +214,27 @@ class _ProfileScreenState extends State<ProfileScreen>
     return Column(
       children: [
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Kamusta',
+          userName: 'Marky Villagonzalo',
+          postContent: 'ML TAYO ERP',
           numOfLikes: 100,
           date: 'October 11',
-          profileImageUrl:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+          profileImageUrl: 'assets/images/sunraku.jpg',
         ),
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Exploring Flutter network images and custom widgets!',
+          userName: 'Marky Villagonzalo',
+          postContent: 'Test Post with Asset Image',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'https://picsum.photos/id/237/600/400',
-          profileImageUrl:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+          imageUrl: 'assets/images/Thirdrema_city.jpg',
+          profileImageUrl: 'assets/images/sunraku.jpg',
         ),
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Testing local asset image in PostCard.',
+          userName: 'Marky Villagonzalo',
+          postContent: 'Test Post with Network Image',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'assets/images/owl.jpg',
-          profileImageUrl: 'assets/images/owl.jpg',
+          imageUrl: 'https://picsum.photos/id/1025/600/400',
+          profileImageUrl: 'assets/images/sunraku.jpg',
         ),
       ],
     );
@@ -248,22 +244,34 @@ class _ProfileScreenState extends State<ProfileScreen>
     return Column(
       children: [
         CustomInformation(
-          name: 'Works',
-          post: 'Krusty Crab',
-          description: 'Description',
-          imageUrl: 'https://picsum.photos/id/1062/200/200',
-        ),
-        CustomInformation(
-          name: 'Graduated',
+          name: 'Undergraduate',
           post: 'National University',
-          description: 'BSIT MWA',
-          imageUrl: 'assets/images/NUCCITLogo_Black.png',
+          description: 'BS Information Technology - MWA',
+          icon: Icon(
+            Icons.school,
+            size: ScreenUtil().setSp(35),
+            color: FB_LIGHT_PRIMARY,
+          ),
         ),
         CustomInformation(
-          name: 'In a relationship',
+          name: 'Location',
           post: 'Manila',
-          description: 'since 2001',
-          icon: Icon(Icons.favorite, size: ScreenUtil().setSp(35)),
+          description: 'Philippines',
+          icon: Icon(
+            Icons.location_on,
+            size: ScreenUtil().setSp(35),
+            color: FB_LIGHT_PRIMARY,
+          ),
+        ),
+        CustomInformation(
+          name: 'Interests',
+          post: 'Anime',
+          description: 'Shangri-La Frontier',
+          icon: Icon(
+            Icons.movie,
+            size: ScreenUtil().setSp(35),
+            color: FB_LIGHT_PRIMARY,
+          ),
         ),
       ],
     );
@@ -276,37 +284,40 @@ class _ProfileScreenState extends State<ProfileScreen>
       crossAxisSpacing: 10,
       mainAxisSpacing: 10,
       crossAxisCount: 2,
-      children: <Widget>[
-        Image.network(
-          'https://picsum.photos/id/237/400/400',
-          fit: BoxFit.cover,
+      children: [
+        // Local Image 1 - Pencilgon
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Image.asset('assets/images/pencilgon.jpg', fit: BoxFit.cover),
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
+
+        // Local Image 2 - Sunraku
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Image.asset('assets/images/sunraku.jpg', fit: BoxFit.cover),
+        ),
+
+        // Network Image 1 - Sunraku
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
           child: Image.network(
-            'https://picsum.photos/id/1025/400/400',
+            'https://anime.shangrilafrontier.com/3rd/wp-content/themes/sf-anime-3rd-theme/assets/images/character/details/sunraku_001.png',
             fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return const Center(child: Icon(Icons.broken_image));
+            },
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.teal[200],
-            image: const DecorationImage(
-              image: NetworkImage(
-                'https://picsum.photos/id/1074/400/400',
-              ),
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
+
+        // Network Image 2 - Pencilgon
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
           child: Image.network(
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+            'https://anime.shangrilafrontier.com/3rd/wp-content/themes/sf-anime-3rd-theme/assets/images/character/details/arthur_001.png',
             fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return const Center(child: Icon(Icons.broken_image));
+            },
           ),
         ),
       ],

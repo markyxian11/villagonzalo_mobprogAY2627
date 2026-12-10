@@ -18,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  final List<String> _appBarTitles = ['FB ni Marky', 'Notifications', 'Profile'];
+  final List<String> _appBarTitles = ['FB ni Marky', 'Notifications', 'Marky Villagonzalo'];
 
   @override
   Widget build(BuildContext context) {
