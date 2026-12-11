@@ -1,92 +1,102 @@
+import 'custom_text.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CustomInformation extends StatelessWidget {
-  final String name;
-  final String post;
-  final String description;
-  final String imageUrl;
-  final Icon? icon;
+import '../screens/detail_screen.dart';
 
+class CustomInformation extends StatelessWidget {
   const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.icon = const Icon(Icons.person),
+    this.profileImageUrl = '',
+    this.atProfile = false,
+    required this.date,
     this.imageUrl = '',
-    this.icon,
+    required this.numOfLikes,
   });
 
-  Widget _buildImage() {
-    // Display the custom icon if one was provided.
-    if (icon != null) {
-      return CircleAvatar(
-        radius: ScreenUtil().setSp(20),
-        backgroundColor: Colors.grey[300],
-        child: icon,
-      );
-    }
-
-    // Display a profile placeholder if no image was provided.
-    if (imageUrl.isEmpty) {
-      return CircleAvatar(
-        radius: ScreenUtil().setSp(20),
-        backgroundColor: Colors.grey[300],
-        child: const Icon(Icons.person, color: Colors.grey),
-      );
-    }
-
-    final imageProvider = imageUrl.startsWith('http')
-        ? NetworkImage(imageUrl) as ImageProvider
-        : AssetImage(imageUrl);
-
-    return CircleAvatar(
-      radius: ScreenUtil().setSp(20),
-      backgroundColor: Colors.grey[300],
-      backgroundImage: imageProvider,
-      onBackgroundImageError: (exception, stackTrace) {},
-    );
-  }
-
+  final String name;
+  // Post Title
+  final String post;
+  // Post Content
+  final String description;
+  final Icon icon;
+  final String profileImageUrl;
+  final String date;
+  final int numOfLikes;
+  final String imageUrl;
+  final bool atProfile;
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildImage(),
-
-          SizedBox(width: ScreenUtil().setWidth(12)),
-
-          Expanded(
-            child: Column(
+      child: InkWell(
+        onTap: () {
+          (atProfile)
+              ? print('')
+              : Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailScreen(
+                      userName: name,
+                      postContent: description,
+                      date: date,
+                      numOfLikes: numOfLikes,
+                      imageUrl: imageUrl,
+                      profileImageUrl: profileImageUrl,
+                    ),
+                  ),
+                );
+        },
+        child: Row(
+          children: [
+            (profileImageUrl == '')
+                ? icon
+                : CircleAvatar(
+                    radius: ScreenUtil().setSp(15),
+                    backgroundImage:
+                        (profileImageUrl.startsWith('http')
+                                ? NetworkImage(profileImageUrl)
+                                : AssetImage(profileImageUrl))
+                            as ImageProvider,
+                  ),
+            SizedBox(width: ScreenUtil().setWidth(10)),
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  name,
-                  style: TextStyle(
-                    fontSize: ScreenUtil().setSp(13),
-                    fontWeight: FontWeight.bold,
-                  ),
+                CustomText(
+                  text: name,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: Colors.black,
+                  fontWeight: FontWeight.w800,
                 ),
-                Text(
-                  'Posted: $post',
-                  style: TextStyle(fontSize: ScreenUtil().setSp(11)),
+                CustomText(
+                  text: 'Posted: $post',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: Colors.black,
                 ),
-                Text(
-                  description,
-                  style: TextStyle(
-                    fontSize: ScreenUtil().setSp(11),
-                    fontStyle: FontStyle.italic,
-                  ),
+                CustomText(
+                  text: description,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.black,
+                  fontStyle: FontStyle.italic,
+                ),
+                SizedBox(height: ScreenUtil().setHeight(5)),
+                CustomText(
+                  text: date,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.grey.shade400,
                 ),
               ],
             ),
-          ),
-
-          Icon(Icons.more_horiz, size: ScreenUtil().setSp(20)),
-        ],
+            const Spacer(),
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }

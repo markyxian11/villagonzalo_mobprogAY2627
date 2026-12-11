@@ -252,6 +252,9 @@ class _ProfileScreenState extends State<ProfileScreen>
             size: ScreenUtil().setSp(35),
             color: FB_LIGHT_PRIMARY,
           ),
+          date: '',
+          numOfLikes: 0,
+          atProfile: true,
         ),
         CustomInformation(
           name: 'Location',
@@ -262,6 +265,9 @@ class _ProfileScreenState extends State<ProfileScreen>
             size: ScreenUtil().setSp(35),
             color: FB_LIGHT_PRIMARY,
           ),
+          date: '',
+          numOfLikes: 0,
+          atProfile: true,
         ),
         CustomInformation(
           name: 'Interests',
@@ -272,6 +278,9 @@ class _ProfileScreenState extends State<ProfileScreen>
             size: ScreenUtil().setSp(35),
             color: FB_LIGHT_PRIMARY,
           ),
+          date: '',
+          numOfLikes: 0,
+          atProfile: true,
         ),
       ],
     );
