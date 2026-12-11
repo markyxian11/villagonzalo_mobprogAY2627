@@ -33,3 +33,7 @@ For adding 10 posts and 20 notifications I just added a ListView function and re
 I was having particular difficulty debugging the errors at first at the refractored file names but eventually solved it by also changing the widget class, its constructor and the parameters to the appropriate name such as the PostCard and CustomInformation widgets.
 
 I also had other difficulties especially when testing the postcards on profile tab because sometimes the asset image wont appear but I eventually realized that I was calling NetworkImage instead of AssetImage that is why its not appearing. For the about section I also had particular difficulty on deciding whether to use imgurl because the image sometimes does not fit so I just used icons for the about section widget. 
+
+## Lab Activity 4A: Discussion
+
+When copying the source code provided I was having particular error with the detail_screen.dart because it had a different package import statement which doesn't match project package name so I change it to constant.dart. After copying the revision code for custom_info.dart I also encountered a problem with it since the source code had custom_font rather than custom_text and It also had an error with notification_screen.dart and profile_screen.dart but I fixed it by adding a Date and Number of Likes since the custom_info now requires it. On enhancement 1, I had difficulty with am error returning invalid argument with my images stored locally at assets but fixed it by updating imageUrl profileImageUrl to accept asset image.
