@@ -5,8 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../widgets/custom_text.dart';
 
-// ignore: must_be_immutable
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -25,12 +24,17 @@ class DetailScreen extends StatelessWidget {
   });
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         title: CustomText(
-          text: userName,
+          text: widget.userName,
           fontSize: ScreenUtil().setSp(20),
           color: Colors.black,
         ),
@@ -41,11 +45,11 @@ class DetailScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              (imageUrl == '')
+              (widget.imageUrl == '')
                   ? SizedBox(height: ScreenUtil().setHeight(0))
-                  : (imageUrl.startsWith('http')
-                        ? Image.network(imageUrl)
-                        : Image.asset(imageUrl)),
+                  : (widget.imageUrl.startsWith('http')
+                        ? Image.network(widget.imageUrl)
+                        : Image.asset(widget.imageUrl)),
               SizedBox(height: ScreenUtil().setHeight(20)),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -54,14 +58,14 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    (profileImageUrl == '')
+                    (widget.profileImageUrl == '')
                         ? const Icon(Icons.person)
                         : CircleAvatar(
                             radius: ScreenUtil().setSp(25),
                             backgroundImage:
-                                (profileImageUrl.startsWith('http')
-                                        ? NetworkImage(profileImageUrl)
-                                        : AssetImage(profileImageUrl))
+                                (widget.profileImageUrl.startsWith('http')
+                                        ? NetworkImage(widget.profileImageUrl)
+                                        : AssetImage(widget.profileImageUrl))
                                     as ImageProvider,
                           ),
                     SizedBox(width: ScreenUtil().setWidth(10)),
@@ -69,7 +73,7 @@ class DetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: userName,
+                          text: widget.userName,
                           fontSize: ScreenUtil().setSp(20),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -79,7 +83,7 @@ class DetailScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomText(
-                              text: date,
+                              text: widget.date,
                               fontSize: ScreenUtil().setSp(15),
                               color: Colors.grey,
                             ),
@@ -105,7 +109,7 @@ class DetailScreen extends StatelessWidget {
                 ),
                 alignment: Alignment.centerLeft,
                 child: CustomText(
-                  text: postContent,
+                  text: widget.postContent,
                   fontSize: ScreenUtil().setSp(18),
                   color: Colors.black,
                 ),
@@ -121,13 +125,15 @@ class DetailScreen extends StatelessWidget {
                   children: [
                     TextButton.icon(
                       onPressed: () {
-                        print('Liked');
+                        setState(() {
+                          widget.numOfLikes++;
+                        });
                       },
                       icon: const Icon(Icons.thumb_up, color: FB_DARK_PRIMARY),
                       label: CustomText(
-                        text: (numOfLikes == 0)
+                        text: (widget.numOfLikes == 0)
                             ? 'Like'
-                            : numOfLikes.toString(),
+                            : widget.numOfLikes.toString(),
                         fontSize: ScreenUtil().setSp(12),
                         color: FB_DARK_PRIMARY,
                       ),
